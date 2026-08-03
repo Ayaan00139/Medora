@@ -1002,8 +1002,8 @@ server.post("/Needy-Profile-Process", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic//'+ "1st Image Of" + email + ".png"
-        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic//'+ "2nd Image Of" + email + ".png"
+        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ "1st Image Of" + email + ".png"
+        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ "2nd Image Of" + email + ".png"
 
         await req.files.front_aadhar.mv(path);
         await req.files.back_aadhar.mv(path2);
