@@ -944,7 +944,7 @@ server.get("/Ngo-Details", function (req, resp) {
 
 const { GoogleGenAI } = require("@google/genai");
 
-const ai = new GoogleGenAI({ apiKey: "AQ.Ab8RN6I6HP2K1jDo6ue-k4AkJrHzX0O8YqKTRZA7_5PQLPtjvg" });
+const ai = new GoogleGenAI({ apiKey: process.env.ggapi });
 
 async function CallAi(imgurl, myprompt) {
 
