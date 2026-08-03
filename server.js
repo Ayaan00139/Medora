@@ -116,8 +116,8 @@ server.post("/submit-donor-record", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic' + r + ".png"
-        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic' + i + ".png"
+        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/' + r + ".png"
+        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/' + i + ".png"
         await req.files.imgAadhar.mv(path);
         await req.files.imgProfilepic.mv(path2)
         r++;
@@ -206,8 +206,8 @@ server.post("/update-donor-record", async function (req, resp) {
                 }
 
                 else {
-                    let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic'+ r + ".png"
-                    let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic'+ i + ".png"
+                    let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ r + ".png"
+                    let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ i + ".png"
                     await req.files.imgAadhar.mv(path);
                     await req.files.imgProfilepic.mv(path2)
                     r++;
@@ -265,7 +265,7 @@ server.post("/submit-avail-medicine", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic'+ r + ".png"
+        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ r + ".png"
         await req.files.pic1.mv(path);
 
         await cloudinary.uploader.upload(path).then(function (picUrlResult) {
@@ -317,8 +317,8 @@ server.post("/Avail-Equipment-Process", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic'+ a + ".png"
-        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic'+ b + ".png"
+        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ a + ".png"
+        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ b + ".png"
         await req.files.pic1.mv(path);
         await req.files.pic2.mv(path2);
         a++;
@@ -867,7 +867,7 @@ server.post("/ngo-register-process", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic'+ a + ".png"
+        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ a + ".png"
         await req.files.pic1.mv(path);
 
         await cloudinary.uploader.upload(path).then(function (picUrlResult) {
@@ -1002,8 +1002,8 @@ server.post("/Needy-Profile-Process", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic'+ "1st Image Of" + email + ".png"
-        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic'+ "2nd Image Of" + email + ".png"
+        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic//'+ "1st Image Of" + email + ".png"
+        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic//'+ "2nd Image Of" + email + ".png"
 
         await req.files.front_aadhar.mv(path);
         await req.files.back_aadhar.mv(path2);
