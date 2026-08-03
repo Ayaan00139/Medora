@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avail Medecine</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+
+        $(document).ready(function () {
+            $('#pic1').change(function () {
+                var file = this.files[0];
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#prev-pic').attr('src', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            $("#txtEmail").blur(function () {
+                let user = $(this).val();
+                let regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+
+                }
+                else {
+                    $(this).css("backgroundColor", "#899c52");
+
+                }
+            })
+
+            $("#txtMedName").blur(function () {
+                let user = $(this).val();
+                let regex = /^[a-zA-Z\s'.]+$/
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+
+                }
+                else {
+                    $(this).css("backgroundColor", "#899c52");
+
+                }
+            })
+
+            $("#txtCompany").blur(function () {
+                let user = $(this).val();
+                let regex = /^[a-zA-Z\s'.]+$/
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+
+                }
+                else {
+                    $(this).css("backgroundColor", "#899c52");
+
+                }
+            })
+
+            $("#txtQty").blur(function () {
+                let user = $(this).val();
+                let regex = /^\d+$/
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+
+                }
+                else {
+                    $(this).css("backgroundColor", "#899c52");
+
+                }
+            })
+
+            $("#txtInfo").blur(function () {
+                let user = $(this).val();
+                let regex = /^\s*\S.*$/
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+
+                }
+                else {
+                    $(this).css("backgroundColor", "#899c52");
+
+                }
+            })
+
+            $("#btnSubmit").click(function () {
+                let bg_name = $("#txtEmail").css("backgroundColor");
+                let bg_email = $("#txtMedName").css("backgroundColor");
+                let bg_Number = $("#txtCompany").css("backgroundColor");
+                let bg_address = $("#txtQty").css("backgroundColor");
+                let bg_city = $("#txtInfo").css("backgroundColor");
+
+                if (bg_name != 'rgb(137, 156, 82)' || bg_email != 'rgb(137, 156, 82)' || bg_Number != 'rgb(137, 156, 82)' || bg_city != 'rgb(137, 156, 82)' || bg_address != 'rgb(137, 156, 82)') {
+                    alert("Invalid Data")
+                    event.preventDefault();
+                }
+            })
+
+
+        })
+
+    </script>
+
+</head>
+
+<body style="background-color: #95CCDD;">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary bg-dark" data-bs-theme="dark"
+        style="background: #293681 !important; ">
+        <div class="container-fluid ms-5">
+            <div style="width: 200px; text-align: end;font-family: 'Modak', system-ui">
+                <a class="navbar-brand cdn-cursive"
+                    style="margin-left: 100px;display: flex !important;align-items: center !important;padding-top: 0 !important;padding-bottom: 0 !important;line-height: 1 !important; "
+                    href="/">
+                    <div class="logo" style="display: flex;align-items: center;gap: 10px;">
+                        <img src="Images/medora_icon_centered.png"
+                            style="width: 40px;height: 40px;display: block;object-fit: contain;" class="logo-icon"
+                            alt="">
+                        <span style="color: white;line-height: 1;display: inline-block;font-size: 24px;"
+                            class="logo-text">Medora</span>
+                    </div>
+                </a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse " id="navbarNavAltMarkup">
+                <div class="navbar-nav ms-auto" style="font-size: 20px;">
+                    <a class="nav-link active" aria-current="page" href="#"><b>Home</b></a>
+                    <a class="nav-link" href="#" style="color: white;"><b>Features</b></a>
+                    <a class="nav-link" href="#" style="color: white;"><b>Pricing</b></a>
+                    <a class="nav-link disabled" aria-disabled="true" style="color: white;"><b>Disabled</b></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div style="text-align: center;margin-top: 40px; margin-bottom: 70px;">
+        <h1 style="margin-bottom: 15px;">Avail Medicine</h1>
+        <span>List medicines to donate to those in need</span>
+    </div>
+    <form method="post" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-md-4" style="margin-left: 50px;">
+                <div style="height: 600px;">
+                    <div
+                        style="border: 1 black solid;width: 400px; height: 400px;margin: auto;margin-top: 40px;margin-bottom: 50px;">
+                        <img src="" alt="" id="prev-pic" width="399px" height="400px">
+                        <br>
+                    </div>
+                    <div style="display: flex; justify-content: center;">
+                        <input type="file" id="pic1" name="pic1" required>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7" style="margin-left: 10px;">
+                <div style="margin-left: 0px;margin-top: 40px;">
+                    <div style="width: 100%; margin-bottom: 70px;">
+                        <label for="txtEmail" class="form-label"><i class="fa-solid fa-envelope"></i> Email
+                            address</label>
+                        <div style="display: flex;">
+                            <input style="width: 500px;background-color: #D0E7E6;" type="email" class="form-control"
+                                name="txtEmail" id="txtEmail" aria-describedby="emailHelp" required>
+                        </div>
+                    </div>
+                    <div style="width: 100%; margin-bottom: 70px;">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <label for="txtName" class="form-label"><i class="fa-solid fa-pills"></i> Med.
+                                    Name</label>
+                                <input style="width: px;background-color: #D0E7E6;" type="text" class="form-control"
+                                    name="txtMedName" id="txtMedName" aria-describedby="emailHelp" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="txtNumber" class="form-label"><i class="fa-solid fa-calendar-days"></i> Exp
+                                    Date</label>
+                                <input style="background-color: #D0E7E6;" type="date" class="form-control"
+                                    name="txtExpDate" id="txtExpDate" aria-describedby="emailHelp" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="txtNumber" class="form-label"><i class="fa-solid fa-building"></i>
+                                    Company</label>
+                                <input style="background-color: #D0E7E6;" type="text" class="form-control"
+                                    name="txtCompany" id="txtCompany" aria-describedby="emailHelp" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="width: 100%; margin-bottom: px;">
+                        <div class="row">
+                            <div class="col-md-7">
+                                <label for="txtName" class="form-label"><i class="fa-solid fa-box"></i>
+                                    Packaging</label>
+                                <select style="background-color: #D0E7E6;color: black;" class="form-control"
+                                    name="txtPackaging" id="txtPackaging">
+                                    <option value="Choose">Choose Packaging</option>
+                                    <option value="Tablet">Tablet</option>
+                                    <option value="Syrup">Syrup</option>
+                                    <option value="Injection    ">Injection</option>
+                                    <option value="Drops">Drops</option>
+                                    <option value="Inhaler">Inhaler</option>
+                                    <option value="Patch">Patch</option>
+                                    <option value="Sachet">Sachet</option>
+                                    <option value="Powder">Powder</option>
+
+
+                                </select>
+                            </div>
+                            <div class="col-md-4" style="margin-bottom: 70px;">
+                                <label for="txtNumber" class="form-label"><i class="fa-solid fa-hashtag"></i>
+                                    Qty</label>
+                                <input style="background-color: #D0E7E6;" type="text" class="form-control" name="txtQty"
+                                    id="txtQty" aria-describedby="emailHelp" required>
+                            </div>
+                            <div class="col-md-12">
+                                <label for="txtNumber" class="form-label"><i class="fa-solid fa-note-sticky"></i> Other
+                                    Info</label>
+                                <input style="width: 600px;background-color: #D0E7E6;" type="text" class="form-control"
+                                    name="txtInfo" id="txtInfo" aria-describedby="emailHelp" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 60px; display: flex;justify-content: center;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="submit" value="Avail Medicine" formaction="/submit-avail-medicine"
+                                    style="width: 300px;height: 50px;border-radius: 10px;font-size: 20px;background-color: #1f2a5c;color: white;"
+                                    id="btnSubmit">
+                            </div>
+                        </div>
+                    </div>
+    </form>
+    </div>
+    </div>
+
+</body>
+
+</html>

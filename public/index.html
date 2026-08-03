@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1200">
+    <title>Medora</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://googleapis.com">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles/style-to-signup.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+
+    <script>
+        function logout() {
+            localStorage.removeItem("activeuser");
+            document.getElementById("txtEmail").value = localStorage.getItem("activeuser");
+            document.getElementById("txtPwd").value = localStorage.getItem("activeuser");
+            document.getElementById("txtUser").value = localStorage.getItem("activeuser");
+            // document.getElementById("txtEmail").readonly=true;
+        }
+    </script>
+
+    <script>
+
+        $(document).ready(function () {
+
+            $("#txtUser").blur(function () {
+                let user = $(this).val();
+                let regex = /^[a-zA-Z0-9_-]{3,16}$/;
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+                    $("#user-tick").html('<i class="fa-solid fa-times"></i>')
+                }
+                else {
+                    $(this).css("backgroundColor", "#899c52");
+                    $("#user-tick").html('<i class="fa-solid fa-check"></i>')
+                }
+
+            })
+
+            $("#txtEmail").blur(function () {
+                let user = $(this).val();
+                let regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+                    $("#email-tick").html('<i class="fa-solid fa-times"></i>')
+                }
+                else {
+                    $(this).css("backgroundColor", "#899c52");
+                    $("#email-tick").html('<i class="fa-solid fa-check"></i>')
+                }
+            })
+
+            $("#txtPwd").blur(function () {
+                let user = $(this).val();
+                let regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+                let res = regex.test(user);
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+                    $("#pwd-tick").html('<i class="fa-solid fa-times"></i>')
+                }
+                else {
+                    $(this).css("backgroundColor", "#899c52");
+                    $("#pwd-tick").html('<i class="fa-solid fa-check"></i>')
+                }
+            })
+
+            $("#SignUp-Btn").click(function () {
+                // alert("123456");
+                let bg_pwd = $("#txtPwd").css("backgroundColor");
+                let bg_email = $("#txtEmail").css("backgroundColor");
+                let bg_user = $("#txtUser").css("backgroundColor");
+                let temp_type = $("#membership-type").val()
+
+
+                if (bg_pwd == 'rgb(137, 156, 82)' && bg_email == 'rgb(137, 156, 82)' && bg_user == 'rgb(137, 156, 82)' && temp_type != "Select") {
+
+                    let obj = {
+                        url: "/signup-process",
+                        data: {
+                            email: $("#txtEmail").val(),
+                            user: $("#txtUser").val(),
+                            pwd: $("#txtPwd").val(),
+                            type: $("#membership-type").val(),
+                            // date: new date()
+                        }
+                    };
+                    $.ajax(obj).then(function (respStr) {
+                        alert(JSON.stringify(respStr))
+                    })
+                        .fail(function (err) {
+                            alert(JSON.stringify(err));
+                        })
+
+                }
+
+                else {
+                    alert("Invalid Data")
+                    event.preventDefault();
+                }
+            })
+
+            $("#LoginBtn").click(function () {
+                let chk_pwd = $("#txtPwdLogin").val();
+                let chk_email = $("#txtEmailLogin").val();
+                let chk_User = $("#txtUserLogin").val();
+
+                if (chk_pwd == "" || chk_email == "" || chk_User == "") {
+                    alert("Feild(s) Cant Be Empty");
+                    return;
+                }
+
+                else {
+                    let obj = {
+                        url: "/login-process",
+                        data: {
+                            emailLogin: $("#txtEmailLogin").val(),
+                            userLogin: $("#txtUserLogin").val(),
+                            pwdLogin: $("#txtPwdLogin").val()
+                        }
+                    };
+                    $.ajax(obj).then(function (respStr) {
+                        alert(respStr)
+                        if (respStr == "Donor") {
+                            location.href = "/Donor-Dashboard"
+                            localStorage.setItem("activeuser", $("#txtEmailLogin").val());
+                        }
+
+                        else if (respStr == "Needy") {
+                            location.href = "/Needy-Dashboard"
+                            localStorage.setItem("activeuser", $("#txtEmailLogin").val());
+                        }
+
+                        else if (respStr == "NGO") {
+                            location.href = "/Ngo-Dashboard"
+                            localStorage.setItem("activeuser", $("#txtEmailLogin").val());
+                        }
+
+
+
+                    });
+                }
+
+            })
+
+            $("#Clear").click(function () {
+                $("#txtMsg").val("");
+                $("#txtNameMsg").val("");
+                $("#txtEmailMsg").val("");
+                $("#txtSelectMsg").val("Select");
+            })
+        })
+
+    </script>
+
+    <style>
+        #outer {
+            /* border: black solid; */
+            width: 480;
+            height: 480;
+            display: grid;
+            place-items: center;
+            float: left;
+            border-radius: 50%;
+            background-color: #ffedd9;
+            margin-top: 265;
+            margin-left: 210;
+            position: relative;
+        }
+
+        #imgg {
+            background-image: url(../Images/burger.jpg);
+            width: 432;
+            height: 432;
+            background-size: contain;
+            float: left;
+            border-radius: 50%;
+            /* ; */
+        }
+
+        .card:hover {
+            transform: translate(0px, -10px);
+            transition: 0.3s;
+            box-shadow: 0 10px 25px 0 rgba(220, 53, 34, 0.55);
+            border: 1px red solid;
+        }
+
+        .card {
+            border-radius: 20px;
+        }
+
+
+        .dropdown-item:hover {
+            background: #14B8A6 !important;
+            color: #04342C !important;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #14B8A6 !important;
+        }
+    </style>
+
+    <style>
+        .something {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .something:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Mobile Responsive Fix for Contact Us Section */
+        @media (max-width: 768px) {
+            .something {
+                flex-direction: column !important;
+                max-height: none !important;
+                margin: 0 15px !important;
+            }
+
+            .something>div:first-child {
+                min-width: 100% !important;
+                min-height: auto !important;
+                border-radius: 20px 20px 0 0 !important;
+                padding-bottom: 30px;
+            }
+
+            #Clear {
+                display: none !important;
+                /* Hide the floating absolute 'X' on mobile to prevent overflow */
+            }
+        }
+    </style>
+
+</head>
+
+<body style="background-color: #fff8f0;" onload="logout();">
+
+
+    <div id="home"></div>
+
+    <nav class="navbar navbar-expand-lg fixed-top" style="background: #293681 !important; min-height: 80px;" id="home">
+        <div class="container-fluid"
+            style="display: flex; align-items: center; justify-content: space-between; padding: 0 32px;">
+
+
+            <a class="navbar-brand" style="display: flex; align-items: center; gap: 10px; padding: 0;" href="#">
+                <img src="Images/medora_icon_centered.png" style="width: 40px; height: 40px; object-fit: contain;"
+                    alt="">
+                <span style="color: white; font-size: 22px; line-height: 1;">Medora</span>
+            </a>
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+                style="border-color: rgba(255,255,255,0.4);">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+
+            <div class="collapse navbar-collapse" id="navMain" style="flex-grow: 0;">
+                <ul class="navbar-nav"
+                    style="display: flex; flex-direction: row; align-items: center; gap: 28px; margin-right: 32px;">
+
+                    <li class="nav-item">
+                        <a class="nav-link" style="color: white; font-size: 15px;" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" style="color: white; font-size: 15px;" href="#Services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" style="color: white; font-size: 15px;" href="#work">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" style="color: white; font-size: 15px;" href="#contact">Contact</a>
+                    </li>
+
+                    <!-- Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" style="color: white; font-size: 15px;" href="#"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Register
+                        </a>
+                        <ul class="dropdown-menu"
+                            style="background: #1f2a5c; border: none; border-radius: 10px; padding: 6px;">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                    style="color: white; border-radius: 6px; font-size: 14px;" href="#">As Donor</a>
+                            </li>
+                            <li><a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                    style="color: white; border-radius: 6px; font-size: 14px;" href="#">As Needy</a>
+                            </li>
+                            <li><a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                    style="color: white; border-radius: 6px; font-size: 14px;" href="#">As NGO</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                    style="background: #1f2a5c; color: white; font-size: 14px; padding: 8px 20px; border-radius: 20px; text-decoration: none;">
+                    SignUp
+                </a>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal1"
+                    style="background: #14B8A6; color: #04342C; font-weight: 500; font-size: 14px; padding: 8px 20px; border-radius: 20px; text-decoration: none;">
+                    Login
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <div class="row" id="homedd" style="margin-top: 70px;">
+        <div class="col-md-6">
+            <div style="padding: 100px 24px 0;margin-left: 160px;;width: 600px;">
+                <span
+                    style="font-size: clamp(2.7rem, 6vw, 3.8rem);font-family: 'Playfair Display', serif;font-weight: 600;;">
+                    <span style="color: #e8281a;">Give</span> what you <br> don't need. <br><span
+                        style="color: #e8281a;">Find</span>
+                    what you <br> do.
+                </span>
+                <div style="padding-top: 20px;">
+                    <span style="color: gray;font-size: 19px;">Medora connects donors, NGOs, and people in need so
+                        medicine
+                        and equipment reach the right hands, faster.</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 " style="min-height: 600px;">
+            <center>
+                <div class="out align-items-center d-flex"
+                    style="width: 550px;justify-content: center;height: 500px;margin-top: 70px;background-color: #ffedd9;border-radius: 50%;">
+                    <div class="imgg " style="width: 500px;height: 450px;">
+                        <img src="Images/donation.png" width="500px" height="450px" style="border-radius: 50%" alt="">
+                    </div>
+                </div>
+
+            </center>
+        </div>
+    </div>
+
+    <div id="Services">
+        <center>
+            <span
+                style="font-size: 40px;width: 100%;height: 100px;font-family: 'Playfair Display', serif;font-weight: 600;"><br>
+                Our Services</span>
+        </center>
+        <br>
+
+        <div class="container text-center">
+            <div class="row mt-5">
+                <div class="col-md-3 mb-3">
+                    <div class="card  " style="box-shadow: 0 14px 38px rgba(232, 40, 26, 0.14);">
+                        <img src="Images/donation2.png" height="250px" style="border-radius: 20px;" class="card-img-top"
+                            alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title"><br>Donate medicine and equipment</h5>
+                            <p class="card-text">List medicines, mobility aids, or medical equipment you no <br> longer
+                                need. Donors set the <br>item, condition, and pickup <br> or drop-off details in
+                                <br>minutes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card  " style="box-shadow: 0 14px 38px rgba(232, 40, 26, 0.14);">
+                        <img src="Images/Equipment.png" height="250px" style="border-radius: 20px;" class="card-img-top"
+                            alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title"><br>Find equipment, free or low-cost</h5>
+                            <p class="card-text">Search available items from verified donors near you. Take what's
+                                offered for free, <br>or purchase equipment <br> directly when a donor <br>has set a
+                                price.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card  " style="box-shadow: 0 14px 38px rgba(232, 40, 26, 0.14);">
+                        <img src="Images/NGO.png" height="250px" style="border-radius: 20px;" class="card-img-top"
+                            alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title"><br>Request through a registered NGO</h5>
+                            <p class="card-text">Search registered NGOs near you and request medicine they've collected
+                                from donors. <br>NGOs verify and distribute <br>items directly to people who <br> need
+                                them.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card " style="box-shadow: 0 14px 38px rgba(232, 40, 26, 0.14);">
+                        <img src="Images/NGO_partner.png.png" height="250px" style="border-radius: 20px;"
+                            class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title"><br>Partner as an <br> NGO <br> </h5>
+                            <p class="card-text">Register your organization <br>to receive donated <br>medicine from
+                                donors <br>and distribute it to people in <br> your community who <br>request it.</p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 50px;" id="Developer">
+        <center>
+            <span
+                style="font-size: 40px;width: 100%;height: 100px;font-family: 'Playfair Display', serif;font-weight: 600;"><br>
+                Know The Developer</span>
+        </center>
+        <br>
+        <div class="container text-center">
+            <div class="row">
+                <div class="offset-md-2 col-md-4 mt-5">
+                    <div class="card " style="width: 20rem;box-shadow: 0 14px 38px rgba(232, 40, 26, 0.14);">
+                        <img src="Images/" height="250px" style="border-radius: 20px;" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title"><br>Under The Guidance <br>Of</h5>
+                            <p class="card-text"><b><span style="font-size: 24px;">Rajesh K. Bansal</span><br><br></b>
+                                -Email : bcebti@gmail.com</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mt-5">
+                    <div class="card " style="width: 20rem;box-shadow: 0 14px 38px rgba(232, 40, 26, 0.14);">
+                        <img src="Images/" height="250px" style="border-radius: 20px;" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title"><br>Developed <br>By<br></h5>
+                            <p class="card-text"><b><span style="font-size: 24px;">Ayaan Pahuja</span><br><br></b>
+                                -Email : ayaanpahuja795@gmail.com</p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div style="margin-top: 50px;" id="work">
+        <center>
+            <span
+                style="font-size: 40px;width: 100%;height: 100px;font-family: 'Playfair Display', serif;font-weight: 600;"><br>
+                How It Works</span>
+        </center>
+        <br>
+
+        <div class="container text-center">
+            <div class="row mt-5">
+                <div class="col-md-4 mb-3">
+                    <div class="card" style="box-shadow: 0 14px 38px rgba(232, 40, 26, 0.14);">
+                        <div class="card-body" style="text-align: left;">
+                            <h5 class="card-title" style="font-family: 'Playfair Display', serif;"><br>For Donors</h5>
+                            <p class="card-text">
+                                <b><span style="color: #e8281a;"><br>1.</span> List your item</b><br>
+                                Add medicine or equipment you no longer need, along with its condition.
+                            </p>
+                            <p class="card-text">
+                                <b><span style="color: #e8281a;">2.</span> Get matched</b><br>
+                                A needy person or NGO nearby finds and requests your listing.
+                            </p>
+                            <p class="card-text">
+                                <b><span style="color: #e8281a;">3.</span> Hand it off</b><br>
+                                Arrange pickup or drop-off, and your donation is complete.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card" style="box-shadow: 0 14px 38px rgba(232, 40, 26, 0.14);">
+                        <div class="card-body" style="text-align: left;">
+                            <h5 class="card-title" style="font-family: 'Playfair Display', serif;"><br>For Needy</h5>
+                            <p class="card-text">
+                                <b><span style="color: #e8281a;"><br>1.</span> Search listings</b><br>
+                                Browse available equipment from donors near you.
+                            </p>
+                            <p class="card-text">
+                                <b><span style="color: #e8281a;">2.</span> Request or contact an NGO</b><br>
+                                Take an equipment directly, or reach a registered NGO for medicine or equipments as
+                                well.
+                            </p>
+                            <p class="card-text">
+                                <b><span style="color: #e8281a;">3.</span> Receive your item</b><br>
+                                Get what you need, free or at low cost, without the runaround.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card" style="box-shadow: 0 14px 38px rgba(232, 40, 26, 0.14);">
+                        <div class="card-body" style="text-align: left;">
+                            <h5 class="card-title" style="font-family: 'Playfair Display', serif;"><br>For NGOs</h5>
+                            <p class="card-text">
+                                <b><span style="color: #e8281a;"> <br>1.</span> Register your NGO</b><br>
+                                Sign up and get verified to start finding medicine and equipments from the listing of
+                                donors.
+                            </p>
+                            <p class="card-text">
+                                <b><span style="color: #e8281a;">2.</span> Collect from donors</b><br>
+                                Find specific medicine and equipment to be donated to your organization.
+                            </p>
+                            <p class="card-text">
+                                <b><span style="color: #e8281a;">3.</span> Distribute to your community</b><br>
+                                Fulfill requests from needy people who reach out to you.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <style>
+        .something {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .something:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+        }
+    </style>
+
+
+    <div style="margin-top: 50px;" id="contact">
+        <center>
+            <span
+                style="font-size: 40px;width: 100%;height: 100px;font-family: 'Playfair Display', serif;font-weight: 600;"><br>Contact
+                Us
+            </span>
+        </center>
+        <br><br>
+        <div class="something"
+            style="border: 1px black solid;display: flex;box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);flex-direction: row;max-width: 1000px;max-height: 500px;margin: auto;border-radius: 20px;background-color: white;">
+            <div
+                style="min-width: 40%;min-height: 500px;border-radius: 20px 0px 0px 20px;background-color: #1f2a5c;gap: 14px;">
+                <div style="margin-left: 30px;padding-top: 80px;">
+                    <span style="color: white;font-size: 20px;padding-bottom: 20px;">Reach Out Directly </span><span
+                        style="color: #cfd6f2;"><br><br><i class="fa-solid fa-envelope"></i> ayaanpahuja795@gmail.com
+                        <br></span><span style="color: #cfd6f2;font-size: 13px;">&nbsp; &nbsp; &nbsp; Response within
+                        24–48 hrs</span>
+                    <div id="Clear"
+                        style="background-color: #14B8A6;width: 50px;align-items: center;display: flex;height: 50px;border-radius: 50%;position: relative;top:240px;left: 300px;cursor: pointer;">
+
+                        <span style="color: white;margin: auto;font-size: 20px;">X</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <form action="/Submit-Message" method="post" enctype="multipart/form-data">
+                    <div style="margin-left: 30px;padding-top: 40px;">
+                        <label for="txtNameMsg" class="form-label"> <i class="fa-solid fa-user"></i> &nbsp;Your
+                            Name</label>
+                        <div style="display: flex;">
+                            <input type="text" style="border: 1px solid #e5e3dd;height: 40px;" class="form-control"
+                                required placeholder="Enter Your Name" name="txtNameMsg" id="txtNameMsg"
+                                aria-describedby="emailHelp">
+                        </div>
+                        <br>
+                        <label for="txtEmailMsg" class="form-label"> <i class="fa-solid fa-envelope"></i> &nbsp;Your
+                            Email</label>
+                        <div style="display: flex;">
+                            <input type="email" style="border: 1px solid #e5e3dd;height: 40px;" class="form-control"
+                                required placeholder="Enter Your Email" name="txtEmailMsg" id="txtEmailMsg"
+                                aria-describedby="emailHelp">
+                        </div>
+                        <br>
+                        <select id="txtSelectMsg" required name="txtSelectMsg"
+                            style="border: 1px solid #e5e3dd; border-radius: 8px; padding: 12px 14px; font-size: 13.5px;min-width: 300px; font-family: inherit; color: #555;">
+                            <option value="Select">I am a...</option>
+                            <option value="Donor">Donor</option>
+                            <option value="Needy">Needy</option>
+                            <option value="NGO">NGO</option>
+                            <option value="General">General inquiry</option>
+                        </select>
+
+                        <br><br>
+                        <label for="txtMsg" class="form-label"> <i class="fa-solid fa-comment-dots"></i> &nbsp;Your
+                            Message</label>
+                        <div style="display: flex;">
+                            <input type="text" maxlength="499" style="border: 1px solid #e5e3dd;height: 80px;"
+                                class="form-control" required placeholder="Enter Your Message" name="txtMsg" id="txtMsg"
+                                aria-describedby="emailHelp">
+                        </div>
+                        <center>
+                            <br>
+                            <button type="submit" style="align-self: flex-start; background: #14B8A6; color: #04342C; font-weight: 600;
+                       font-size: 14px; padding: 11px 26px; border-radius: 8px; border: none;
+                       cursor: pointer; margin-top: 4px;">
+                                Send message
+                            </button>
+                        </center>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <footer style="background: #293681; color: #cfd6f2; margin-top: 80px; padding: 56px 0 0;">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-3">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <img src="Images/medora_icon_centered.png"
+                            style="width: 32px; height: 32px; object-fit: contain;" alt="">
+                        <span style="color: white; font-size: 20px;">Medora</span>
+                    </div>
+                    <p style="font-size: 13px; line-height: 1.7; color: #a9b2d9;">
+                        Give what you don't need. Find what you do.
+                    </p>
+                </div>
+
+                <div class="col-md-3">
+                    <p style="color: white; font-size: 14px; font-weight: 600;" class="mb-3">Quick Links</p>
+                    <ul class="list-unstyled d-flex flex-column gap-2" style="font-size: 13px;">
+                        <li><a href="#home" style="color: #a9b2d9; text-decoration: none;">Home</a></li>
+                        <li><a href="#Services" style="color: #a9b2d9; text-decoration: none;">Services</a></li>
+                        <li><a href="#Developer" style="color: #a9b2d9; text-decoration: none;">Know The Developer</a>
+                        </li>
+                        <li><a href="#contact" style="color: #a9b2d9; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <p style="color: white; font-size: 14px; font-weight: 600;" class="mb-3">Get Started</p>
+                    <ul class="list-unstyled d-flex flex-column gap-2" style="font-size: 13px;">
+                        <li><a href="#" style="color: #a9b2d9; text-decoration: none;" data-bs-toggle="modal"
+                                data-bs-target="#exampleModal">Register as Donor</a></li>
+                        <li><a href="#" style="color: #a9b2d9; text-decoration: none;" data-bs-toggle="modal"
+                                data-bs-target="#exampleModal">Register as Needy</a></li>
+                        <li><a href="#" style="color: #a9b2d9; text-decoration: none;" data-bs-toggle="modal"
+                                data-bs-target="#exampleModal">Register as NGO</a></li>
+                    </ul>
+                </div>
+
+                <div class=" col-md-3">
+                    <p style="color: white; font-size: 14px; font-weight: 600;" class="mb-3">Contact</p>
+                    <ul class="list-unstyled d-flex flex-column gap-2" style="font-size: 13px; color: #a9b2d9;">
+                        <li><i class="fa-solid fa-envelope me-2"></i>support@medora.com</li>
+                    </ul>
+                </div>
+
+            </div>
+
+
+            <hr style="border-top: 1px solid rgba(255,255,255,0.12); margin-top: 44px;">
+
+
+            <div class="row py-3">
+                <div class="col-12 col-md-6" style="font-size: 12px; color: #8f98c4;">
+                    © 2026 Medora. All rights reserved.
+                </div>
+                <div class="col-12 col-md-6 text-md-end" style="font-size: 12px; color: #8f98c4;">
+                    Built under the guidance of Rajesh K. Bansal · Developed by Ayaan Pahuja
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="base">
+                        <div>
+                            <div id="sign">SignUp Form</div>
+                            <div id="image" style="background-image: url(Images/signup.png);"></div>
+                            <br>
+                            <div id="parent">
+                                <div id="picofusername"></div>
+                                <div id="username"><input type="text" id="txtUser" name="txtUser"
+                                        title="Username Must Be longer than 3 characters shorter than 16 characters and can only contain alphabets from A to Z both runing and caps and only '-'' and '_' symbol"
+                                        required placeholder="Enter Username"></div>
+                                <div class="tick" id="user-tick"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div id="parent">
+                                <div id="picofemail"></div>
+                                <div id="username"><input type="email" id="txtEmail" required name="txtEmail"
+                                        placeholder="Enter Email"></div>
+                                <div class="tick" id="email-tick"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div id="parent" style="margin-bottom: 10px;">
+                                <div id="picofpassword"></div>
+                                <div id="password"><input type="password" id="txtPwd" name="txtPwd"
+                                        title="Password Must Contain More Than 8 Characters with At least 1 symbol, One Number and A UpperCase Letter"
+                                        required placeholder="Enter Password"></div>
+                                <div class="tick" id="pwd-tick"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div id="parent">
+                                <div id="membership" style="margin-top: 3px;">
+                                    <select id="membership-type" class="yes">
+                                        <option value="Select">Select User Type</option>
+                                        <option value="Donor">Donor</option>
+                                        <option value="Needy">Needy</option>
+                                        <option value="NGO">NGO</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+                        <input style="margin-top: 10px;" type="button" id="SignUp-Btn" value="Submit">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="base">
+                        <div>
+                            <div id="sign">Login</div>
+                            <div id="image" style="background-image: url(Images/login.png);"></div>
+                            <br>
+                            <div id="parent">
+                                <div id="picofusername"></div>
+                                <div id="username"><input type="text" id="txtUserLogin" name="txtUser" required
+                                        placeholder="Enter Username"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div id="parent">
+                                <div id="picofemail"></div>
+                                <div id="username"><input type="email" id="txtEmailLogin" required name="txtEmailLogin"
+                                        placeholder="Enter Email"></div>
+
+                            </div>
+                        </div>
+
+                        <div>
+                            <div id="parent" style="margin-bottom: 10px;">
+                                <div id="picofpassword"></div>
+                                <div id="password"><input type="password" id="txtPwdLogin" name="txtPwd" required
+                                        placeholder="Enter Password"></div>
+                            </div>
+                        </div>
+
+                        <br><br>
+
+                        <input
+                            style="margin-top: 40;width:350px;height: 50px;background-color: #6c17bb;float:left;align-self: center;text-align: center;border-radius: 10px;margin-left: 62px;font-size: 25px;color: white;"
+                            type="button" id="LoginBtn" value="Submit">
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Donor Profile</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+    <style>
+        /* This wrapper ensures the layout fits on mobile screens without changing your design */
+        .viewport-wrapper {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        /* This allows the table to be scrolled horizontally on mobile so it doesn't break the container */
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 50px;
+        }
+    </style>
+
+
+    
+
+    <script>
+
+        let myModule = angular.module("moduleKuch", []);
+        let myController = myModule.controller("controllerKuch", function ($scope, $http) {
+
+            $scope.jsonArray="";
+
+            $scope.doShowAll = function () {
+                let url = "/Get-User-Data";
+                $http.get(url).then(function (resp) {
+                    // alert(JSON.stringify(resp.data))
+                    $scope.jsonArray = resp.data;
+                }, function (err) {
+                    alert(err);
+                });
+            }
+
+            $scope.Delete=function(emailid)
+                {
+                    //let url="/do-delete?emailKeyKuch="+emailidKuch+"&pwdKuch="+pwdValue;
+                    alert(emailid);
+                    let url="/Do-Delete-Donor?emailid="+emailid;
+                    $http.get(url).then(function(resp){
+                        // alert(JSON.stringify(resp.data))
+                        $scope.doShowAll();
+                          
+                    },function(err){
+                            alert(err);
+                    });
+                } 
+
+            $scope.Block=function(email)
+                {
+                    //let url="/do-delete?emailKeyKuch="+emailidKuch+"&pwdKuch="+pwdValue;
+                    alert(email);
+                    let url="/Block-Donor?emailid="+email;
+                    $http.get(url).then(function(resp){
+                        // alert(JSON.stringify(resp.data))
+                        $scope.doShowAll();
+
+                        
+                          
+                    },function(err){
+                            alert(err);
+                    });
+                }
+                
+                 $scope.Unblock=function(emailkey)
+                {
+                    //let url="/do-delete?emailKeyKuch="+emailidKuch+"&pwdKuch="+pwdValue;
+                    alert(emailkey);
+                    let url="/Unblock-Donor?emailid="+emailkey;
+                    $http.get(url).then(function(resp){
+                        // alert(JSON.stringify(resp.data))
+                        $scope.doShowAll();
+
+                        
+                          
+                    },function(err){
+                            alert(err);
+                    });
+                }
+                
+            
+        
+        })
+    </script>
+
+    <style>
+    table {
+        border-collapse: collapse;
+        width: 100%; /* Optional: ensures it fills the container space nicely */
+    }
+    th, td {
+        border: 1px solid #000000; /* This creates the explicit column borders */
+        padding: 8px; /* Adds clean spacing inside the cells */
+    }
+</style>
+
+</head>
+
+<body style="background-color: #95CCDD;" ng-app="moduleKuch" ng-controller="controllerKuch">
+
+    <div class="viewport-wrapper">
+        <div style="background-color: #D0E7E6; width: 90%; max-width: 1200px min-width= 280px; border-radius: 20px; margin: auto; margin-top: 40px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1); padding: 10px; box-sizing: border-box;">
+
+            <div style="width: 100%; text-align: center; font-size: 40px;">
+                <span style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
+                    <br>Admin User Dashboard
+                </span>
+            </div>
+
+            <center>
+                <div style="min-height: 750px;">
+                    <br><br>
+                    <input type="button" ng-click="doShowAll();" value="Show">
+                
+                    <div class="table-scroll">
+                        <table border="2" style="border-collapse: collapse;" >
+                            <tr>
+                                <th style="width: 100px;border: 1px solid black;">Serial Number</th>
+                                <th style="width: 100px;">Email</th>
+                                <th style="width: 100px;">Username</th>
+                                <th style="width: 100px;">Password</th>
+                                <th style="width: 100px;">User Type</th>
+                                <th style="width: 100px;">Status</th>
+                                <th style="width: 100px;">Date Of Login</th>
+                                <th style="width: 100px;">Operations</th>
+                                <th style="width: 100px;">Block</th>
+                            </tr>
+                            <tr ng-repeat="obj in jsonArray">
+                                <td style="text-align: center;">
+                                    {{$index}}
+                                </td>
+                                <td style="text-align: center;">
+                                    {{obj.email}}
+                                </td>
+                                <td style="text-align: center;">
+                                    {{obj.username}}
+                                </td>
+                                <td style="text-align: center;">
+                                    {{obj.PWD}}
+                                </td>
+                                <td style="text-align: center;">
+                                    {{obj.MemberShipType}}
+                                </td>
+                                <td style="text-align: center;">
+                                    {{obj.stataus}}
+                                </td>
+                                <td style="text-align: center;">
+                                    {{obj.DateOfLogin}}
+                                </td>
+                                <td style="text-align: center;">
+                                    <input type="button" value="Delete" ng-click="Delete(obj.email);" class="btn btn-primary">
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-success" ng-click="Block(obj.email);" style="margin-bottom: 10
+                                    px;" id="block" ng-show="obj.stataus==1">Block</button>
+                                    <button type="button" class="btn btn-danger" ng-click="Unblock(obj.email);" ng-show="obj.stataus==0" id="unblock">Unblock</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </center>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        function setemail() {
+            document.getElementById("txttEmail").value = localStorage.getItem("activeuser");
+            // document.getElementById("txtEmail").readonly=true;
+        }
+    </script>
+
+    <script>
+
+        $(document).ready(function () {
+            // alert()
+
+            $('#aadhar').change(function () {
+                var file = this.files[0];
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#prev-aadhar').attr('src', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            $('#profilepic').change(function () {
+                var file = this.files[0];
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#prev-profilepic').attr('src', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            $("#txtName").blur(function () {
+                let user = $(this).val();
+                let regex = /^[a-zA-Z\s'.]+$/
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+                    $("#email-tick").html('<i class="fa-solid fa-times"></i>')
+                }
+                else {
+                    $(this).css("backgroundColor", "rgba(0, 235, 0, 0.5)");
+                    $("#email-tick").html('<i class="fa-solid fa-check"></i>')
+                }
+            })
+
+            $("#txtNumber").blur(function () {
+                let user = $(this).val();
+                let regex = /^[6-9]\d{9}$/;
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+                    $("#email-tick").html('<i class="fa-solid fa-times"></i>')
+                }
+                else {
+                    $(this).css("backgroundColor", "rgba(0, 235, 0, 0.5)");
+                    $("#email-tick").html('<i class="fa-solid fa-check"></i>')
+                }
+            })
+
+            $("#txtAddress").blur(function () {
+                let user = $(this).val();
+                let regex = /^[a-zA-Z0-9\s,'#./-]+$/;
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+                    $("#email-tick").html('<i class="fa-solid fa-times"></i>')
+                }
+                else {
+                    $(this).css("backgroundColor", "rgba(0, 235, 0, 0.5)");
+                    $("#email-tick").html('<i class="fa-solid fa-check"></i>')
+                }
+            })
+
+            $("#txtCity").blur(function () {
+                let user = $(this).val();
+                let regex = /^[a-zA-Z\s'.()/-]+$/;
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+                    $("#email-tick").html('<i class="fa-solid fa-times"></i>')
+                }
+                else {
+                    $(this).css("backgroundColor", "rgba(0, 235, 0, 0.5)");
+                    $("#email-tick").html('<i class="fa-solid fa-check"></i>')
+                }
+            })
+
+            $("#btnSubmit").click(function () {
+                let bg_name = $("#txtName").css("backgroundColor");
+                let bg_Number = $("#txtNumber").css("backgroundColor");
+                let bg_address = $("#txtAddress").css("backgroundColor");
+                let bg_city = $("#txtCity").css("backgroundColor");
+
+                if (bg_name != 'rgba(0, 235, 0, 0.5)' || bg_Number != 'rgba(0, 235, 0, 0.5)' || bg_city != 'rgba(0, 235, 0, 0.5)' || bg_address != 'rgba(0, 235, 0, 0.5)') {
+                    alert("Invalid Data")
+                    event.preventDefault();
+                }
+            })
+
+
+            $("#btnUpdate").click(function () {
+                if ($("#txttEmail").val() == "" || $("#txtName").val() == "" || $("#txtNumber").val() == "" || $("#txtAddress").val() == "" || $("#txtCity").val() == "") {
+                    alert("Field(s) Cant Be Empty")
+                    event.preventDefault();
+                }
+            })
+
+
+            $("#GetData").click(function () {
+                let obj = {
+                    url: "/get-data",
+                    data: {
+                        emailidkuch: $("#txttEmail").val()
+                    }
+                }
+                $.ajax(obj).then(function (jsonAry) {
+                    // alert(JSON.stringify(jsonAry));
+                    $("#txtName").val(jsonAry[0].name);
+                    $("#txtNumber").val(jsonAry[0].mobile);
+                    $("#txtAddress").val(jsonAry[0].address);
+                    $("#txtCity").val(jsonAry[0].city);
+                    $("#prev-aadhar").prop("src", jsonAry[0].acardpath);
+                    $("#prev-profilepic").prop("src", jsonAry[0].profilepath);
+
+                    $("#UrlAadhar").val(jsonAry[0].acardpath);
+                    $("#UrlPrfilePic").val(jsonAry[0].profilepath);
+
+
+                }).fail(function (err) {
+                    alert(err);
+                })
+            })
+
+
+
+        })
+
+
+    </script>
+
+</head>
+
+<body style="background-color: #95CCDD;" onload="setemail()">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary bg-dark" data-bs-theme="dark"
+        style="background: #293681 !important; ">
+        <div class="container-fluid ms-5">
+            <div style="width: 200px; text-align: end;font-family: 'Modak', system-ui">
+                <a class="navbar-brand cdn-cursive"
+                    style="margin-left: 100px;display: flex !important;align-items: center !important;padding-top: 0 !important;padding-bottom: 0 !important;line-height: 1 !important; "
+                    href="/">
+                    <div class="logo" style="display: flex;align-items: center;gap: 10px;">
+                        <img src="Images/medora_icon_centered.png"
+                            style="width: 40px;height: 40px;display: block;object-fit: contain;" class="logo-icon"
+                            alt="">
+                        <span style="color: white;line-height: 1;display: inline-block;font-size: 24px;"
+                            class="logo-text">Medora</span>
+                    </div>
+                </a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse " id="navbarNavAltMarkup">
+                <div class="navbar-nav ms-auto" style="font-size: 20px;">
+                    <a class="nav-link active" aria-current="page" href="#"><b>Home</b></a>
+                    <a class="nav-link" href="#" style="color: white;"><b>Features</b></a>
+                    <a class="nav-link" href="#" style="color: white;"><b>Pricing</b></a>
+                    <a class="nav-link disabled" aria-disabled="true" style="color: white;"><b>Disabled</b></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div style="text-align: center;margin-top: 20px;">
+        <h1>Donor Profile</h1>
+    </div>
+    <form method="post" enctype="multipart/form-data">
+        <div style="margin-left: 60px;margin-top: 20px;">
+            <div style="width: 100%; margin-bottom: 40px;">
+                <label for="txttEmail" class="form-label"> <i class="fa-solid fa-envelope"></i> Email address</label>
+                <div style="display: flex;">
+                    <input style="width: 500px;background-color: #D0E7E6;" type="email" class="form-control"
+                        name="txttEmail" id="txttEmail" aria-describedby="emailHelp">
+                    <input type="button" class="btn" value="Get Profile Data" id="GetData" name="GetData"
+                        style="margin-left: 30px;background-color: #1f2a5c;color: white;border-radius: 10px; width: 200px;">
+                </div>
+            </div>
+            <div style="width: 100%; margin-bottom: 20px;">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="txtName" class="form-label"><i class="fa-solid fa-user"></i> Name</label>
+                        <input style="width: 500px;background-color: #D0E7E6;" type="text" class="form-control"
+                            name="txtName" id="txtName" aria-describedby="emailHelp">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="txtNumber" class="form-label"><i class="fa-solid fa-phone"></i> Mobile
+                            Number</label>
+                        <input style="width: 500px;background-color: #D0E7E6;" type="text" class="form-control"
+                            name="txtNumber" id="txtNumber" aria-describedby="emailHelp">
+                    </div>
+                </div>
+            </div>
+
+            <div style="width: 100%; margin-bottom: 50px;">
+                <div class="row">
+                    <div class="col-md-7">
+                        <label for="txtAddress" class="form-label"><i class="fa-solid fa-location-dot"></i>
+                            Address</label>
+                        <input style="width: 900px;background-color: #D0E7E6;" type="text" class="form-control"
+                            name="txtAddress" id="txtAddress" aria-describedby="emailHelp">
+                    </div>
+                    <div class="col-md-5">
+                        <label for="txtCity" class="form-label"> <i class="fa-solid fa-city"></i> City</label>
+                        <input style="width: 400px;background-color: #D0E7E6;" type="text" class="form-control"
+                            name="txtCity" id="txtCity" aria-describedby="emailHelp">
+                    </div>
+                </div>
+            </div>
+
+            <div style="width: 100%; margin-bottom: 20px;">
+                <div class="row">
+                    <div class="col-md-4" style="margin-left: 100px;">
+                        <img src="" alt="" id="prev-aadhar" style="border:1px black solid;width: 200px;height: 200px;">
+                        <br>
+                        <label for="aadhar" class="form-label"
+                            style="font-size: 20px;color: black; margin-top: 10px;margin-bottom: 10px;"><i
+                                class="fa-solid fa-id-card"></i> Upload Aadhar
+                            Card</label>
+                        <br>
+                        <input type="file" name="imgAadhar" id="aadhar" required>
+                    </div>
+                    <div class="col-md-4" style="margin-left: 100px;">
+                        <img src="" alt="" id="prev-profilepic"
+                            style="border:1px black solid;width: 200px;height: 200px;">
+                        <br>
+                        <label for="profilepic" class="form-label"
+                            style="font-size: 20px;color: black; margin-top: 10px;margin-bottom: 10px;"> <i
+                                class="fa-solid fa-camera"></i> Upload Profile Pic</label>
+                        <br>
+                        <input type="file" name="imgProfilepic" id="profilepic" required>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex;justify-content: space-evenly;margin-top: 150px;">
+                <div>
+                    <input type="submit" id="btnSubmit" value="Save Information" formaction="/submit-donor-record"
+                        style="width: 300px;height: 50px;border-radius: 10px;font-size: 20px;background-color: #1f2a5c;color: white;">
+                </div>
+                <div>
+                    <input type="submit" id="btnUpdate" value="Update Profile" formaction="/update-donor-record"
+                        style="width: 300px;height: 50px;border-radius: 10px;font-size: 20px;background-color: #1f2a5c;color: white;">
+                </div>
+            </div>
+
+    </form>
+
+    <input type="text" name="UrlAadhar" id="Url-Aadhar" style="display: none;">
+    <input type="text" name="UrlProfilePic" id="Url-ProfilePic" style="display: none;">
+
+</body>
+
+</html>

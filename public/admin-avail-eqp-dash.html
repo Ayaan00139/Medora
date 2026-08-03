@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Donor Profile</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+
+
+    <script>
+
+        let myModule = angular.module("moduleKuch", []);
+        let myController = myModule.controller("controllerKuch", function ($scope, $http) {
+
+            $scope.doShowAll = function () {
+                let url = "/Get-Avail-Eqp-Data";
+                $http.get(url).then(function (resp) {
+                    // alert(JSON.stringify(resp.data))
+                    $scope.jsonArray = resp.data;
+                }, function (err) {
+                    alert(err);
+                });
+            }
+
+            $scope.Delete=function(rid)
+                {
+                    //let url="/do-delete?emailKeyKuch="+emailidKuch+"&pwdKuch="+pwdValue;
+                    alert(rid);
+                    let url="/do-delete-avail-eqp?rid="+rid;
+                    $http.get(url).then(function(resp){
+                        // alert(JSON.stringify(resp.data))
+                        $scope.doShowAll();
+                          
+                    },function(err){
+                            alert(err);
+                    });
+                } 
+
+        })
+    </script>
+
+</head>
+
+<body bgcolor="#95CCDD" ng-app="moduleKuch" ng-controller="controllerKuch">
+
+    <div style="background-color: #D0E7E6; width: 80%;border-radius: 20px;margin: auto;margin-top: 40px;box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1);">
+
+        <div style="width: 100%; text-align: center;font-size: 40px;"><span
+                style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;"><br>Admin
+                Avail Eqp Dashboard</span></div>
+
+        <center>
+            <div style="margin-top: 30px;min-height: 750px;">
+                <input type="button" ng-click="doShowAll();" value="Show"><br><br>
+                <table border="1">
+                    <tr>
+                        <th style="width: 100px;">Serial Number</th>
+                        <th style="width: 100px;">Email</th>
+                        <th style="width: 100px;">Equipment</th>
+                        <th style="width: 100px;">Condition</th>
+                        <th style="width: 100px;">Type</th>
+                        <th style="width: 100px;">Amount</th>
+                        <th style="width: 100px;">Pic 1</th>
+                        <th style="width: 100px;">Pic 2</th>
+                        <th style="width: 100px;">Info</th>
+                        <th style="width: 100px;">Operations</th>
+                    </tr>
+                    <tr ng-repeat="obj in jsonArray">
+                        <td style="text-align: center;">
+                            {{obj.rid}}
+                        </td>
+                        <td style="text-align: center;">
+                            {{obj.email}}
+                        </td>
+                        <td style="text-align: center;">
+                            {{obj.equipment}}
+                        </td>
+                        <td style="text-align: center;">
+                            {{obj.condiition}}
+                        </td>
+                        <td style="text-align: center;">
+                            {{obj.type}}
+                        </td>
+                        <td style="text-align: center;">
+                            {{obj.amount}}
+                        </td>
+                        <td style="text-align: center;">
+                            <img src="{{obj.pic1url}}" style="width: 50px;height: 50px;" alt="">
+                        </td>
+                        <td style="text-align: center;">
+                            <img src="{{obj.pic2url}}" style="width: 50px;height: 50px;" alt="">
+                        </td>
+                        <td style="text-align: center;">
+                            {{obj.info}}
+                        </td>
+                        <td style="text-align: center;"><input type="button" value="Delete Record" ng-click="Delete(obj.rid);"></td>
+                    </tr>
+                </table>
+            </div>
+        </center>
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+body
+{
+    background-color: black;
+}
+#base
+{
+    width: 500;
+    height: 600px;
+    /* border: black solid; */
+    background-color: white;
+    margin: auto;
+    margin-top: 200;
+    border-radius: 10px;
+    padding-top: 20;
+    font-family: Arial, Helvetica, sans-serif;
+    
+}
+#sign
+{
+    font-size: 40px;
+    text-align: center;
+    align-self: center;
+    /* border: black solid; */
+    margin-bottom: 20px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+#image
+{
+    /* border:black solid; */
+    width: 495;
+    height: 120px;
+    background-size: 150px;
+    background-repeat: no-repeat;
+    background-position: center;
+
+}
+
+#picofusername
+{
+    width: 60px;
+    height: 50px;
+    background-image: url(../Images/Pasted\ image.png);
+    background-size:30px;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    margin-left: 6px;
+    /* border: black solid; */
+    
+    float: left;
+}
+
+#username
+{
+    /* border: black solid; */
+    width:418px;
+    height:45px;
+    float: left;
+    padding-top: 20px;
+}
+input[type="text"]
+{
+    width: 348px;
+    height: 30px;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    margin-bottom: 0px;
+    outline: none;
+    float: left;
+}
+input[type="text"]:focus
+{
+    background-color: whitesmoke;
+}
+
+#picofemail
+{
+    width: 60px;
+    height: 60px;
+    background-image: url(../Images/Email.jpg);
+    background-size:contain;
+    background-repeat: no-repeat;
+    background-position:bottom right;
+    margin-left: 6px;
+    /* border: black solid; */
+    
+    float: left;
+}
+
+#username
+{
+    /* border: black solid; */
+    width:418px;
+    height:45px;
+    float: left;
+    padding-top: 20px;
+}
+
+#picofpassword
+{
+    width: 60px;
+    height: 51px;
+    background-image: url(../Images/password.jpg);
+    background-size:35px;
+    background-repeat: no-repeat;
+    background-position:center bottom;
+    margin-left: 5px;
+    /* border: black solid; */
+    
+    float: left;
+}
+
+#password
+{
+    /* border: black solid; */
+    width:418px;
+    height:45px;
+    float: left;
+    padding-top: 20px;
+}
+
+input[type="password"]
+{
+    width: 352px;
+    height: 30px;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    outline: none;
+    float: left;
+}
+
+.yes
+{
+    width: 400px;
+    height: 30px;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    outline: none;
+    float: left;
+    border-radius: 5px;
+    margin-left: 20px;
+    margin-top: 20px;
+}
+
+input[type="password"]:focus
+{
+    background-color: whitesmoke;
+}
+
+input[type="email"]
+{
+    width: 350px;
+    height: 30px;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    outline: none;
+    float: left;
+}
+input[type="email"]:focus
+{
+    background-color: whitesmoke;
+}
+#SignUp-Btn
+{
+    width:350px;
+    height: 50px;
+    background-color: #6c17bb;
+    float:left;
+    align-self: center;
+    text-align: center;
+    border-radius: 10px;
+    margin-left: 62px;
+    font-size: 25px;
+    color: white;
+
+
+}
+a{
+    text-decoration: none;
+    outline: none;
+}
+
+.tick
+{
+    /* border: 1px black solid; */
+    width: 50px;
+    height: 40px;
+   margin-top:20px;
+   font-size: 25px;
+   
+   text-align: left;
+}
+
+#parent{
+    
+    display: flex;
+    margin-right: 40;
+    margin-bottom: 25px;
+}
+
+.fa-check
+{
+    color: green;
+
+}
+.fa-times
+{
+    color: red;
+}

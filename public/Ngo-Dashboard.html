@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+
+
+    <script>
+
+        function logout() {
+            localStorage.removeItem("activeuser");
+            location.href = "/"
+        }
+
+        function setemail() {
+            document.getElementById("txtEmail").value = localStorage.getItem("activeuser");
+            // document.getElementById("txtEmail").readonly=true;
+        }
+
+    </script>
+
+
+    <script>
+
+        let myModule = angular.module("moduleKuch", []);
+        let myController = myModule.controller("controllerKuch", function ($scope, $http) {
+
+            $scope.txtEmail = ""
+            $scope.txtEmail2 = ""
+            $scope.jsonArray2 = ""
+            $scope.jsonArray = ""
+            $scope.pwd = ""
+            $scope.email = ""
+            $scope.pwd2 = ""
+
+
+            $scope.doShowAllMed = function () {
+
+                alert($scope.txtEmail);
+                let url = "/User-Med-Data?emailid=" + $scope.txtEmail;
+                $http.get(url).then(function (resp) {
+                    if (typeof resp.data === 'string') {
+                        alert(resp.data);
+                    } else {
+                        $scope.jsonArray = resp.data;
+                    }
+                },
+                    function (err) {
+                        alert(err);
+                    });
+            }
+
+            $scope.deletemed = function (rid) {
+                alert(rid);
+                let url = "/deletemed?rid=" + rid;
+                $http.get(url).then(function (resp) {
+                    // alert(JSON.stringify(resp.data))
+                    $scope.jsonArray = resp.data;
+                    $scope.doShowAll();
+                }, function (err) {
+                    alert(err);
+                });
+            }
+
+            $scope.doShowAllEqp = function () {
+
+                alert($scope.txtEmail2);
+                let url = "/User-Eqp-Data?email=" + $scope.txtEmail2;
+                $http.get(url).then(function (resp) {
+                    if (typeof resp.data === 'string') {
+                        alert(resp.data);
+                    } else {
+                        $scope.jsonArray2 = resp.data;
+                    }
+                },
+                    function (err) {
+                        alert(err);
+                    });
+            }
+
+            $scope.deleteeqp = function (rid2) {
+
+                alert(rid2);
+                let url = "/deleteeqp?rid=" + rid2;
+                $http.get(url).then(function (resp) {
+
+                    alert(JSON.stringify(resp.data))
+
+                    $scope.doShowAllEqp();
+                },
+                    function (err) {
+                        alert(err);
+                    });
+            }
+
+            $scope.updatePassword = function () {
+                alert($scope.email + $scope.pwd + $scope.pwd2);
+                let url = "/update-pwd?email=" + $scope.email + "&pwd=" + $scope.pwd + "&pwd2=" + $scope.pwd2;
+                $http.get(url).then(function (resp) {
+
+                    alert((resp.data))
+
+                    // $scope.doShowAllEqp();
+                },
+                    function (err) {
+                        alert(err);
+                    });
+            }
+
+
+        })
+
+    </script>
+
+</head>
+
+<body style="background-color: #95CCDD;" ng-app="moduleKuch" ng-controller="controllerKuch" onload="setemail();">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary bg-dark" data-bs-theme="dark"
+        style="background: #293681 !important; ">
+        <div class="container-fluid ms-5">
+            <div style="width: 200px; text-align: end;font-family: 'Modak', system-ui">
+                <a class="navbar-brand cdn-cursive"
+                    style="margin-left: 100px;display: flex !important;align-items: center !important;padding-top: 0 !important;padding-bottom: 0 !important;line-height: 1 !important; "
+                    href="/">
+                    <div class="logo" style="display: flex;align-items: center;gap: 10px;">
+                        <img src="Images/medora_icon_centered.png"
+                            style="width: 40px;height: 40px;display: block;object-fit: contain;" class="logo-icon"
+                            alt="">
+                        <span style="color: white;line-height: 1;display: inline-block;font-size: 24px;"
+                            class="logo-text">Medora</span>
+                    </div>
+                </a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse " id="navbarNavAltMarkup">
+                <div class="navbar-nav ms-auto" style="font-size: 20px;">
+                    <button class="btn btn-primary" style="font-size: 20px;background-color: #293681;" id="Logout"
+                        onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div style="text-align: center;margin-top: 30px;">
+        <h1>Welcome User 👋 </h1>
+    </div>
+    <div class="container text-center" style="margin-top: 80px;">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card mx-auto"
+                    style="width: 17rem;height: 325px;background-color: #D0E7E6;border-radius: 20px;">
+                    <div class="card-body">
+                        <span style="font-size: 50px;"><i class="fa-solid fa-user"></i><br></span>
+                        <h1>Profile</h1><br>
+                        <span>View And Manage Your Profile</span>
+                        <br><br>
+                        <a href="/Ngo-registration" class="btn" style="background-color: #1f2a5c;color: white;">
+                            <h6>View NGO Profile</h6>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card mx-auto"
+                    style="width: 17rem;height: 325px;background-color: #D0E7E6;border-radius: 20px;">
+                    <span style="font-size: 50px;margin-top: 15px;"><i class="fa-solid fa-kit-medical"></i></span>
+                    <h1 style="padding-bottom: 20px;">Equiment Finder</h1>
+                    <span style="padding-bottom: 10px;">Donate Equipment To The Needy <br></span>
+
+                    <div class="card-body">
+                        <a href="/find-eqp" class="btn" style="background-color: #1f2a5c;color: white;">
+                            <h6>Find Equipment</h6>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card mx-auto"
+                    style="width: 17rem;height: 325px;background-color: #D0E7E6;border-radius: 20px;">
+                    <span style="font-size: 50px;margin-top: 15px;"><i class="fa-solid fa-kit-medical"></i></span>
+                    <h1 style="padding-bottom: 5px;">Medicine Finder</h1>
+                    <span style="padding-bottom: 0px;">Find Medicine Donated By The Donors</span>
+
+                    <div class="card-body">
+                        <a href="/find-med" class="btn" style="background-color: #1f2a5c;color: white;">
+                            <h6>Find Equipment</h6>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mt-4">
+
+                <center>
+                    <div class="card mx-auto"
+                        style="width: 17rem;height: 325px;background-color: #D0E7E6;border-radius: 20px;">
+                        <span style="font-size: 50px;margin-top: 15px;"><i class="fa-solid fa-user"></i><br></span>
+                        <h1>Setting</h1>
+                        <span><br>View And Manage Your <br>Password <br></span>
+
+                        <div class="card-body">
+                            <a href="#" class="btn" style="background-color: #1f2a5c;color: white;"
+                                data-bs-toggle="modal" data-bs-target="#modal3">
+                                <h5>Settings</h5>
+                            </a>
+                        </div>
+                    </div>
+                </center>
+            </div>
+
+        </div>
+
+
+
+
+        <!-- ================================================================================================================================ -->
+
+        <div class="modal fade" id="modal3" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-lg ">
+                <div class="modal-content">
+                    <div class="modal-header" style="background-color: #1f2a5c;">
+                        <h4 class="modal-title" style="color: white;">Settings</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label for="txtemail" class="form-label"><b>Email Id</b></label>
+                        <input type="email" ng-model="email" class="form-control mb-3" name="txttEmail" id="txttEmail"
+                            placeholder="Enter Email">
+
+                        <label for="txtemail" class="form-label"><b>Current Password</b></label>
+                        <input type="password" ng-model="pwd" class="form-control mb-3" name="txtpwd" id="txtpwd"
+                            placeholder="Enter Current password">
+
+                        <label for="txtemail" class="form-label"><b>Password</b></label>
+                        <input type="password" ng-model="pwd2" class="form-control mb-3" name="txtpwd2" id="txtpwd2"
+                            placeholder="Enter New password">
+
+
+                        <center>
+                            <button type="button" ng-click="updatePassword();" class="btn btn-outline-danger mt-4 mb-3">
+                                🔍 Update Password
+                            </button>
+                        </center>
+
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+</body>
+
+</html>

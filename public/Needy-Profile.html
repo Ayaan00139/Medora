@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Donor Profile</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+    <script>
+        function setemail() {
+            document.getElementById("txtEmail").value = localStorage.getItem("activeuser");
+            // alert(localStorage.getItem("activeuser"))
+            // document.getElementById("txtEmail").readonly=true;
+        }
+    </script>
+
+    <script>
+        $(document).ready(function () {
+
+            $('#front_aadhar').change(function () {
+                var file = this.files[0];
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#prev-front-aadhar').attr('src', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            $('#back_aadhar').change(function () {
+                var file = this.files[0];
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#prev-back-aadhar').attr('src', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            });
+
+
+            $("#txtMobile").blur(function () {
+                let user = $(this).val();
+                let regex = /^[6-9]\d{9}$/;
+                let res = regex.test(user);
+
+                if (res == false) {
+                    $(this).css("backgroundColor", "#FF746C");
+                    $("#email-tick").html('<i class="fa-solid fa-times"></i>')
+                }
+                else {
+                    $(this).css("backgroundColor", "#899c52");
+                    $("#email-tick").html('<i class="fa-solid fa-check"></i>')
+                }
+            })
+
+            $("#btn-submit").click(function () {
+                let bg_email = $("#txtMobile").css("backgroundColor");
+
+                if (bg_email == 'rgb(137, 156, 82)') {
+
+                }
+
+                else {
+                    alert("Invalid Data")
+                    event.preventDefault();
+                }
+            })
+
+
+        })
+
+    </script>
+
+
+</head>
+
+<body style="background-color: #95CCDD;" ng-app="moduleKuch" ng-controller="controllerKuch" onload="setemail();">
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary bg-dark" data-bs-theme="dark"
+        style="background: #293681 !important; ">
+        <div class="container-fluid ms-5">
+            <div style="width: 200px; text-align: end;font-family: 'Modak', system-ui">
+                <a class="navbar-brand cdn-cursive"
+                    style="margin-left: 100px;display: flex !important;align-items: center !important;padding-top: 0 !important;padding-bottom: 0 !important;line-height: 1 !important; "
+                    href="/">
+                    <div class="logo" style="display: flex;align-items: center;gap: 10px;">
+                        <img src="Images/medora_icon_centered.png"
+                            style="width: 40px;height: 40px;display: block;object-fit: contain;" class="logo-icon"
+                            alt="">
+                        <span style="color: white;line-height: 1;display: inline-block;font-size: 24px;"
+                            class="logo-text">Medora</span>
+                    </div>
+                </a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse " id="navbarNavAltMarkup">
+                <div class="navbar-nav ms-auto" style="font-size: 20px;">
+                    <a class="nav-link active" aria-current="page" href="#"><b>Home</b></a>
+                    <a class="nav-link" href="#" style="color: white;"><b>Features</b></a>
+                    <a class="nav-link" href="#" style="color: white;"><b>Pricing</b></a>
+                    <a class="nav-link disabled" aria-disabled="true" style="color: white;"><b>Disabled</b></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div style="text-align: center;margin-top: 30px;">
+        <h1>Needy Profile</h1>
+    </div>
+    <form action="/Needy-Profile-Process" method="post" enctype="multipart/form-data">
+        <div style="margin-top: 50px;">
+            <div class="row g-5 align-items-center">
+                <div class="col-md-5">
+                    <div style="margin-bottom: 60px;margin-left: 40px;">
+                        <label for="txtEmail" class="form-label"> <i class="fa-solid fa-envelope"></i> Email
+                            address</label>
+                        <div style="display: flex;">
+                            <input style="background-color: #D0E7E6;" type="email" readonly class="form-control"
+                                name="txtEmail" id="txtEmail" aria-describedby="emailHelp">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div style="margin-bottom: 60px;margin-left: 40px;">
+                        <label for="txtMobile" class="form-label"> <i class="fa-solid fa-envelope"></i> Mobile Number
+                        </label>
+                        <div style="display: flex;">
+                            <input style="background-color: #D0E7E6;" type="text" class="form-control" name="txtMobile"
+                                id="txtMobile" aria-describedby="emailHelp">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12" style="display: flex;justify-content: space-evenly;margin-bottom: 60px;">
+                    <div>
+                        <img src="" alt="" id="prev-front-aadhar"
+                            style="border:1px black solid;width: 300px;height: 200px;">
+                        <br>
+                        <label for="aadhar" class="form-label"
+                            style="font-size: 20px;color: black; margin-top: 10px;margin-bottom: 10px;"><i
+                                class="fa-solid fa-id-card"></i> Upload Front Side Aadhar
+                            Card</label>
+                        <br>
+                        <input type="file" name="front_aadhar" id="front_aadhar" required>
+                    </div>
+                    <div>
+                        <img src="" alt="" id="prev-back-aadhar"
+                            style="border:1px black solid;width: 300px;height: 200px;">
+                        <br>
+                        <label for="aadhar" class="form-label"
+                            style="font-size: 20px;color: black; margin-top: 10px;margin-bottom: 10px;"><i
+                                class="fa-solid fa-id-card"></i> Upload Back Side Aadhar
+                            Card</label>
+                        <br>
+                        <input type="file" name="back_aadhar" id="back_aadhar" required>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <center>
+                        <input type="submit"
+                            style="width: 150px;font-size: 20px;background-color: #1f2a5c;color: white;" id="btn-submit"
+                            value="Submit" formaction="/Needy-Profile-Process" class="btn">
+                    </center>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+</body>
+
+</html>
