@@ -84,14 +84,17 @@ server.get("/login-process", function (req, resp) {
 
 var fileuploader = require("express-fileupload"); //imppppppp for file upload
 server.use(fileuploader());
+
 var cloudinary = require("cloudinary").v2;
+ console.log("reached"); 
 
 let r = 1, i = 100;
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_NAME,
     api_key: process.env.CLOUD_APII,
-    api_secret: process.env.CLOUD_SECRET // Click 'View API Keys' above to copy your API secret
+    api_secret: process.env.CLOUD_SECRET
+    // Click 'View API Keys' above to copy your API secret
 });
 
 
