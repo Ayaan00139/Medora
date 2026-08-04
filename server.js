@@ -2,6 +2,11 @@ var express = require("express");
 var server = express();
 require('dotenv').config();
 
+var path_lib = require("path");
+var fs = require("fs");
+var uploadDir = path_lib.join(__dirname, "Upload-Pic");
+if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir);
+
 
 server.listen(5000, function () {
     console.log("Server Started");
@@ -22,7 +27,7 @@ server.use(express.urlencoded(true));
 
 var mysql = require("mysql2")
 
-let url = "mysql://avnadmin:AVNS_6mAHGUUIUSO7X3YVwfe@mysql-28fba6ad-ayaanpahuja795-2d64.h.aivencloud.com:14791/defaultdb?ssl-mode=REQUIRED"
+let url = process.env.MYSQL_URL
 let mysqlCon = mysql.createConnection(url);
 mysqlCon.connect(function (err) {
     if (err == null)
@@ -104,7 +109,7 @@ server.get("/donor-profile", function (req, resp) {
 })
 
 server.post("/submit-donor-record", async function (req, resp) {
-
+  try {
     let email = req.body.txtEmail;
     let name = req.body.txtName;
     let mobile = req.body.txtNumber;
@@ -116,8 +121,8 @@ server.post("/submit-donor-record", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/' + r + ".png"
-        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/' + i + ".png"
+        let path = uploadDir + "/" + r + ".png"
+        let path2 = uploadDir + "/" + i + ".png"
         await req.files.imgAadhar.mv(path);
         await req.files.imgProfilepic.mv(path2)
         r++;
@@ -145,6 +150,10 @@ server.post("/submit-donor-record", async function (req, resp) {
 
         })
     }
+  } catch (err) {
+    console.error(err);
+    resp.status(500).send("Upload failed: " + err.message);
+  }
 })
 
 server.get("/get-data", function (req, resp) {
@@ -176,7 +185,7 @@ server.get("/get-data", function (req, resp) {
 
 
 server.post("/update-donor-record", async function (req, resp) {
-
+  try {
     let email = req.body.txtEmail;
     let name = req.body.txtName;
     let mobile = req.body.txtNumber;
@@ -206,8 +215,8 @@ server.post("/update-donor-record", async function (req, resp) {
                 }
 
                 else {
-                    let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ r + ".png"
-                    let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ i + ".png"
+                    let path = uploadDir + "/" + r + ".png"
+                    let path2 = uploadDir + "/" + i + ".png"
                     await req.files.imgAadhar.mv(path);
                     await req.files.imgProfilepic.mv(path2)
                     r++;
@@ -244,6 +253,10 @@ server.post("/update-donor-record", async function (req, resp) {
 
 
     })
+  } catch (err) {
+    console.error(err);
+    resp.status(500).send("Update failed: " + err.message);
+  }
 })
 
 server.get("/avail-medicine", function (req, resp) {
@@ -252,6 +265,7 @@ server.get("/avail-medicine", function (req, resp) {
 })
 
 server.post("/submit-avail-medicine", async function (req, resp) {
+  try {
     let email = req.body.txtEmail;
     let name = req.body.txtMedName;
     let ExpDate = req.body.txtExpDate;
@@ -265,7 +279,7 @@ server.post("/submit-avail-medicine", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ r + ".png"
+        let path = uploadDir + "/" + r + ".png"
         await req.files.pic1.mv(path);
 
         await cloudinary.uploader.upload(path).then(function (picUrlResult) {
@@ -285,7 +299,10 @@ server.post("/submit-avail-medicine", async function (req, resp) {
 
         })
     }
-
+  } catch (err) {
+    console.error(err);
+    resp.status(500).send("Upload failed: " + err.message);
+  }
 })
 
 
@@ -293,7 +310,7 @@ server.post("/submit-avail-medicine", async function (req, resp) {
 let a = 1000, b = 2000
 
 server.post("/Avail-Equipment-Process", async function (req, resp) {
-
+  try {
     let Amount = ""
     let email = req.body.txtEmail;
     let MedEqp = req.body.txtMedType;
@@ -317,8 +334,8 @@ server.post("/Avail-Equipment-Process", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ a + ".png"
-        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ b + ".png"
+        let path = uploadDir + "/" + a + ".png"
+        let path2 = uploadDir + "/" + b + ".png"
         await req.files.pic1.mv(path);
         await req.files.pic2.mv(path2);
         a++;
@@ -346,6 +363,10 @@ server.post("/Avail-Equipment-Process", async function (req, resp) {
 
         })
     }
+  } catch (err) {
+    console.error(err);
+    resp.status(500).send("Upload failed: " + err.message);
+  }
 })
 
 
@@ -850,7 +871,7 @@ server.get("/ngo-registration", function (req, resp) {
 })
 
 server.post("/ngo-register-process", async function (req, resp) {
-
+  try {
     let email = req.body.txtEmail;
     let NgoName = req.body.txtName;
     let Office = req.body.txtOffice;
@@ -867,7 +888,7 @@ server.post("/ngo-register-process", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ a + ".png"
+        let path = uploadDir + "/" + a + ".png"
         await req.files.pic1.mv(path);
 
         await cloudinary.uploader.upload(path).then(function (picUrlResult) {
@@ -887,6 +908,10 @@ server.post("/ngo-register-process", async function (req, resp) {
 
         })
     }
+  } catch (err) {
+    console.error(err);
+    resp.status(500).send("Upload failed: " + err.message);
+  }
 })
 
 server.get("/Get-Ngo-City", function (req, resp) {
@@ -990,7 +1015,7 @@ server.get("/Needy-Profile", function (req, resp) {
 
 
 server.post("/Needy-Profile-Process", async function (req, resp) {
-
+  try {
     let email = req.body.txtEmail;
     let mobile = req.body.txtMobile;
 
@@ -1002,8 +1027,8 @@ server.post("/Needy-Profile-Process", async function (req, resp) {
     }
 
     else {
-        let path = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ "1st Image Of" + email + ".png"
-        let path2 = '/home/ayaan/Documents/VsCode/Project_Server/Upload-Pic/'+ "2nd Image Of" + email + ".png"
+        let path = uploadDir + "/" + "1st Image Of" + email + ".png"
+        let path2 = uploadDir + "/" + "2nd Image Of" + email + ".png"
 
         await req.files.front_aadhar.mv(path);
         await req.files.back_aadhar.mv(path2);
@@ -1028,8 +1053,7 @@ server.post("/Needy-Profile-Process", async function (req, resp) {
 
         if (frontdata.adhaar_number == "Information Not Clear" || frontdata.name == "Information Not Clear" || frontdata.gender == "Information Not Clear" || frontdata.dob == "Information Not Clear" || backdata.address == "Information Not Clear" || backdata.city == "Information Not Clear" || backdata.state == "Information Not Clear") {
             resp.send("Aadhar Card Not Clear, Please Take And Upload A New Photo");
-            console
-            .log("Blur")
+            console.log("Blur")
             return;
         }
 
@@ -1047,6 +1071,10 @@ server.post("/Needy-Profile-Process", async function (req, resp) {
 
 
     }
+  } catch (err) {
+    console.error(err);
+    resp.status(500).send("Upload failed: " + err.message);
+  }
 })
 
 
@@ -1082,4 +1110,3 @@ server.post("/Submit-message", async function (req, resp) {
     
 
 })
-
