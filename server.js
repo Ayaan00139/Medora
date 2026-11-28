@@ -17,9 +17,9 @@ server.get("/hello", function (req, resp) {
     resp.send("hi")
 })
 
-server.use(express.static("public"));
+server.use(express.static("frontend"));
 server.get("/", function (req, resp) {
-    let path = __dirname + "/public" + "/index.html"
+    let path = __dirname + "/frontend" + "/index.html"
     resp.sendFile(path)
 })
 
@@ -104,7 +104,7 @@ cloudinary.config({
 
 
 server.get("/donor-profile", function (req, resp) {
-    let path = __dirname + "/public" + "/donor-profile.html"
+    let path = __dirname + "/frontend" + "/donor-profile.html"
     resp.sendFile(path);
 })
 
@@ -260,7 +260,7 @@ server.post("/update-donor-record", async function (req, resp) {
 })
 
 server.get("/avail-medicine", function (req, resp) {
-    let path = __dirname + "/public" + "/availmed.html"
+    let path = __dirname + "/frontend" + "/availmed.html"
     resp.sendFile(path);
 })
 
@@ -371,15 +371,15 @@ server.post("/Avail-Equipment-Process", async function (req, resp) {
 
 
 server.get("/Avail-Equipment", function (req, resp) {
-    let path = __dirname + "/public" + "/avail-eqp.html"
+    let path = __dirname + "/frontend" + "/avail-eqp.html"
     resp.sendFile(path);
 })
-let path332 = __dirname + "/public" + "/Post-Process.html"
+let path332 = __dirname + "/frontend" + "/Post-Process.html"
 
 
 
 server.get("/Admin-Donor", function (req, resp) {
-    let path = __dirname + "/public" + "/admin-donor-dash.html"
+    let path = __dirname + "/frontend" + "/admin-donor-dash.html"
     resp.sendFile(path);
 })
 
@@ -459,7 +459,7 @@ server.get("/Get-Avail-Eqp-Data", function (req, resp) {
 })
 
 server.get("/Admin-Avail-Med", function (req, resp) {
-    let path = __dirname + "/public" + "/admin-avail-med-dash.html"
+    let path = __dirname + "/frontend" + "/admin-avail-med-dash.html"
     resp.sendFile(path);
 })
 
@@ -481,7 +481,7 @@ server.get("/do-delete-avail-med", function (req, resp) {
 })
 
 server.get("/Admin-Avail-Eqp", function (req, resp) {
-    let path = __dirname + "/public" + "/admin-user-dash.html"
+    let path = __dirname + "/frontend" + "/admin-user-dash.html"
     resp.sendFile(path);
 })
 
@@ -491,7 +491,7 @@ server.get("/Admin-Avail-Eqp", function (req, resp) {
 
 
 server.get("/Admin", function (req, resp) {
-    let path = __dirname + "/public" + "/Admin.html"
+    let path = __dirname + "/frontend" + "/Admin.html"
     resp.sendFile(path);
 })
 
@@ -550,7 +550,7 @@ server.get("/Unblock-Donor", function (req, resp) {
 
 
 server.get("/donor-dashboard", function (req, resp) {
-    let path = __dirname + "/public" + "/donor-dashboard.html"
+    let path = __dirname + "/frontend" + "/donor-dashboard.html"
     resp.sendFile(path);
 })
 
@@ -701,7 +701,7 @@ server.get("/Admin-Show-One-Med", function (req, resp) {
 
 
 server.get("/find-med", function (req, resp) {
-    let path = __dirname + "/public" + "/FindMed.html"
+    let path = __dirname + "/frontend" + "/FindMed.html"
     resp.sendFile(path);
 })
 
@@ -807,7 +807,7 @@ server.get("/Get-Donor-City-eqp", function (req, resp) {
 
 
 server.get("/find-eqp", function (req, resp) {
-    let path = __dirname + "/public" + "/Equipment-FInder.html"
+    let path = __dirname + "/frontend" + "/Equipment-FInder.html"
     resp.sendFile(path);
 })
 
@@ -866,7 +866,7 @@ server.get("/Find-EqpByName", function (req, resp) {
 })
 
 server.get("/ngo-registration", function (req, resp) {
-    let path = __dirname + "/public" + "/Ngo-Reg.html"
+    let path = __dirname + "/frontend" + "/Ngo-Reg.html"
     resp.sendFile(path);
 })
 
@@ -931,7 +931,7 @@ server.get("/Get-Ngo-City", function (req, resp) {
 
 
 server.get("/ngo-finder", function (req, resp) {
-    let path = __dirname + "/public" + "/Ngo-Finder.html"
+    let path = __dirname + "/frontend" + "/Ngo-Finder.html"
     resp.sendFile(path);
 })
 
@@ -1008,7 +1008,7 @@ async function CallAi(imgurl, myprompt) {
 
 
 server.get("/Needy-Profile", function (req, resp) {
-    let path = __dirname + "/public" + "/Needy-Profile.html"
+    let path = __dirname + "/frontend" + "/Needy-Profile.html"
     resp.sendFile(path);
 })
 
@@ -1079,13 +1079,13 @@ server.post("/Needy-Profile-Process", async function (req, resp) {
 
 
 server.get("/Needy-Dashboard", function (req, resp) {
-    let path = __dirname + "/public" + "/Needy-Dashboard.html"
+    let path = __dirname + "/frontend" + "/Needy-Dashboard.html"
     resp.sendFile(path);
 })
 
 
 server.get("/NGO-Dashboard", function (req, resp) {
-    let path = __dirname + "/public" + "/Ngo-Dashboard.html"
+    let path = __dirname + "/frontend" + "/Ngo-Dashboard.html"
     resp.sendFile(path);
 })
 
