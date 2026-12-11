@@ -1,6 +1,9 @@
 var express = require("express");
 var server = express();
 require('dotenv').config();
+var crypto = require('crypto');
+const hashPwd = (p) => { const s = crypto.randomBytes(16).toString('hex'); return s + ':' + crypto.scryptSync(p, s, 64).toString('hex'); };
+const checkPwd = (p, stored) => { const [s, h] = stored.split(':'); return crypto.scryptSync(p, s, 64).toString('hex') === h; };
 
 var path_lib = require("path");
 var fs = require("fs");
@@ -37,55 +40,36 @@ mysqlCon.connect(function (err) {
 })
 
 server.get("/signup-process", function (req, resp) {
-    let email = req.query.email;
-    let pwd = req.query.pwd;
-    let user = req.query.user;
-    let type = req.query.type
-    // let date= req.query.date;
+    let { email, pwd, user, type } = req.query;
+    const hash = hashPwd(pwd);
 
-    console.log(email);
     mysqlCon.query("select * from LoginInfo where email=?", [email], function (err, resultT) {
         if (resultT.length != 0)
             resp.send("Email Already Exists, Please Continue To Login");
-
         else {
-            mysqlCon.query("insert into LoginInfo values(?,?,?,?,1,current_date())", [email, user, pwd, type], function (err) {
-                if (err == null)
-                    resp.send("SignUp Successfull, Please Reload the Page");
-                else
-                    resp.send("SignUp Failed")
-            })
+            mysqlCon.query("insert into LoginInfo values(?,?,?,?,1,current_date())", [email, user, hash, type], function (err) {
+                resp.send(err == null ? "SignUp Successfull, Please Reload the Page" : "SignUp Failed");
+            });
         }
-    })
-})
+    });
+});
 
 server.get("/login-process", function (req, resp) {
-    let email = req.query.emailLogin;
-    let user = req.query.userLogin;
-    let pwd = req.query.pwdLogin;
+    let { emailLogin: email, userLogin: user, pwdLogin: pwd } = req.query;
 
     mysqlCon.query("select * from LoginInfo where email=?", [email], function (err, Result) {
+        if (err != null) return resp.send("DataBase Error");
+        if (Result.length == 0) return resp.send("No User Found, Please Continue To SignUp");
+        if (Result[0].stataus == 0) return resp.send("User Blocked");
 
-        if (Result.length == 0)
-            resp.send("No User Found, Please Continue To SignUp");
-        if (err == null) {
-            if (Result[0].stataus != 0) {
-                let chkUser = Result[0].username;
-                let chkPwd = Result[0].PWD;
-                if (user == chkUser && pwd == chkPwd)
-                    resp.send(Result[0].Type)
-                
-                else
-                    resp.send("Wrong Credentials")
-            }
-            else {
-                resp.send("User Blocked");
-            }
-        }
+        if (user == Result[0].username && checkPwd(pwd, Result[0].PWD))
+            resp.send(Result[0].Type);
         else
-            resp.send("DataBase Error");
-    })
-})
+            resp.send("Wrong Credentials");
+    });
+});
+
+
 
 var fileuploader = require("express-fileupload"); //imppppppp for file upload
 server.use(fileuploader());
@@ -638,50 +622,18 @@ server.get("/User-Eqp-Data", function (req, resp) {
 
 
 server.get("/update-pwd", function (req, resp) {
-
-    let email = req.query.email;
-    let oldpwd = req.query.pwd;
-    let newpwd = req.query.pwd2;
-
-    console.log(email + oldpwd + newpwd)
+    let { email, pwd: oldpwd, pwd2: newpwd } = req.query;
 
     mysqlCon.query("select PWD from LoginInfo where email=?", [email], function (err, respond) {
+        if (err != null) return resp.send("Server Error, Please Try Again");
+        if (respond.length == 0) return resp.send("User Doesnt Exist");
+        if (!checkPwd(oldpwd, respond[0].PWD)) return resp.send("Password Incorrect");
 
-        if (err != null) {
-            resp.send("Server Error, Please Try Again")
-            return;
-        }
-
-        if (respond.length == 0) {
-            resp.send("User Doesnt Exist")
-            return;
-        }
-        let CurrentPassword = respond[0].PWD
-        console.log(CurrentPassword)
-        console.log(oldpwd)
-
-
-        if (CurrentPassword != oldpwd) {
-            resp.send("Password Incorrect");
-            return;
-        }
-
-        //Pwd occupied
-
-
-
-        mysqlCon.query("update LoginInfo set PWD=? where email=?", [newpwd, email], function (err, result) {
-
-            if (err != null) {
-                resp.send("Database Error, Please Try Again")
-                return;
-            }
-
-            resp.send("Password Updated")
-
-        })
-    })
-})
+        mysqlCon.query("update LoginInfo set PWD=? where email=?", [hashPwd(newpwd), email], function (err) {
+            resp.send(err != null ? "Database Error, Please Try Again" : "Password Updated");
+        });
+    });
+});
 
 server.get("/Admin-Show-One-Med", function (req, resp) {
 
